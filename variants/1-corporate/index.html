@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberia — პროგრამული პროდუქტების შექმნა</title>
+<meta name="description" content="Cyberia ქმნის ვებ აპლიკაციებს და ბიზნეს სისტემებს — ამოცანის ანალიზიდან და დიზაინიდან დანერგვამდე და შემდგომ მხარდაჭერამდე.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cyberia.ge/">
+<meta property="og:title" content="Cyberia — პროგრამული პროდუქტების შექმნა">
+<meta property="og:description" content="ვებ აპლიკაციები, ბიზნეს სისტემები, ინტეგრაციები და მხარდაჭერა.">
+<meta name="theme-color" content="#F4F2EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121211'/%3E%3Cpath d='M21.9 10.6A8 8 0 1 0 21.9 21.4' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='21.9' cy='10.6' r='2.7' fill='%23F2541B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Serif+Georgian:wght@500;600&display=swap">
+<style>
+  :root{
+    --bg:#F4F2EC;
+    --paper:#FFFFFF;
+    --ink:#121211;
+    --muted:#5D5B55;
+    --line:#DAD7CE;
+    --accent:#F2541B;
+    --accent-ink:#B83A0C;
+    --serif:"Noto Serif Georgian", Georgia, serif;
+    --sans:"Google Sans", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+
+  /* დროებითი შეტყობინება */
+  .notice{margin:0;padding:9px 16px;background:var(--ink);color:#EDEBE4;font-size:13.5px;line-height:1.4;text-align:center}
+  .notice i{display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--accent);vertical-align:1px}
+
+  /* ჰედერი */
+  .site-header{border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;gap:36px;min-height:76px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+  .brand svg{width:30px;height:30px;flex:none}
+  .nav{display:flex;gap:30px;margin-left:auto}
+  .nav a{color:var(--muted);font-size:15px;text-decoration:none;transition:color .2s}
+  .nav a:hover{color:var(--ink)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15.5px;line-height:1.2;text-decoration:none;transition:background-color .2s,transform .2s}
+  .btn:hover{background:var(--accent-ink)}
+  .btn:active{transform:translateY(1px)}
+  .btn--sm{padding:11px 20px;font-size:14.5px}
+
+  /* ჰირო */
+  .hero{padding:clamp(56px,9vw,124px) 0 clamp(64px,9vw,120px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:center}
+  .eyebrow{margin:0 0 22px;color:var(--accent-ink);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+  h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+  h1{margin:0 0 28px;font-size:clamp(1.9rem,3.6vw,3.25rem);line-height:1.16;text-wrap:balance}
+  h1 em{font-style:normal;background:linear-gradient(transparent 60%,rgba(242,84,27,.3) 60%,rgba(242,84,27,.3) 90%,transparent 90%)}
+  .lead{max-width:34em;margin:0 0 38px;color:var(--muted);font-size:clamp(1.05rem,1.35vw,1.2rem)}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+  .link-arrow{padding-bottom:2px;border-bottom:1px solid currentColor;font-weight:500;text-decoration:none}
+  .link-arrow:hover{color:var(--accent-ink)}
+
+  /* ილუსტრაცია */
+  .art{position:relative;padding:0 0 44px 36px}
+  .window{overflow:hidden;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;box-shadow:12px 12px 0 var(--ink)}
+  .window-bar{display:flex;gap:7px;padding:13px 16px;border-bottom:1.5px solid var(--ink)}
+  .window-bar i{width:11px;height:11px;border:1.5px solid var(--ink);border-radius:50%}
+  .window-bar i:first-child{background:var(--accent);border-color:var(--accent)}
+  .window-body{display:grid;grid-template-columns:58px minmax(0,1fr)}
+  .w-side{display:flex;flex-direction:column;gap:13px;padding:18px 14px;border-right:1px solid var(--line)}
+  .w-side b{display:block;height:8px;border-radius:4px;background:var(--line)}
+  .w-side b:first-child{background:var(--ink)}
+  .w-main{display:grid;gap:14px;padding:18px}
+  .w-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .w-kpis span{position:relative;display:block;height:58px;border:1px solid var(--line);border-radius:10px}
+  .w-kpis span::before,.w-kpis span::after{content:"";position:absolute;left:11px;border-radius:3px}
+  .w-kpis span::before{top:12px;width:42%;height:6px;background:var(--line)}
+  .w-kpis span::after{bottom:12px;width:58%;height:13px;background:var(--ink)}
+  .w-kpis span:nth-child(2)::after{background:var(--accent)}
+  .w-chart{display:flex;align-items:flex-end;gap:8px;height:128px;padding:14px;border:1px solid var(--line);border-radius:10px}
+  .w-chart i{flex:1;height:var(--h);border-radius:4px 4px 0 0;background:var(--line)}
+  .w-chart i.on{background:var(--ink)}
+  .w-rows{display:grid;gap:9px}
+  .w-rows i{display:block;height:9px;border-radius:5px;background:var(--line)}
+  .w-rows i:nth-child(2){width:82%}
+  .w-rows i:nth-child(3){width:64%}
+  .phone{position:absolute;left:0;bottom:0;display:grid;gap:8px;width:124px;padding:12px 11px 14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink)}
+  .ph-head{width:34px;height:5px;margin:0 auto 4px;border-radius:3px;background:var(--line)}
+  .ph-card{height:54px;border-radius:10px;background:var(--accent)}
+  .phone i{height:7px;border-radius:4px;background:var(--line)}
+  .phone i:nth-of-type(2){width:75%}
+  .ph-btn{height:22px;margin-top:4px;border-radius:999px;background:var(--ink)}
+
+  /* სექციები */
+  .section{padding:clamp(72px,10vw,124px) 0;border-top:1px solid var(--line)}
+  .section-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(40px,6vw,64px)}
+  .section-head .eyebrow{margin-bottom:12px}
+  .section-head p{max-width:32em;margin:0;color:var(--muted)}
+  h2{margin:0;font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.18}
+
+  .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+  .services li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px 12px;padding:34px 36px 40px 0;border-bottom:1px solid var(--line)}
+  .services li:nth-child(even){padding-left:36px;border-left:1px solid var(--line)}
+  .services .num{grid-row:span 2;color:var(--accent);font-family:var(--serif);font-size:26px;line-height:1.25}
+  .services h3{margin:0;font-size:21px;font-weight:700;line-height:1.4}
+  .services p{margin:0;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:0;padding:0;list-style:none}
+  .steps li{padding-top:22px;border-top:1.5px solid var(--ink)}
+  .steps .n{display:block;margin-bottom:16px;font-family:var(--serif);font-size:42px;line-height:1.1}
+  .steps h3{margin:0 0 8px;font-size:19px;font-weight:700}
+  .steps p{margin:0;color:var(--muted);font-size:16px}
+
+  /* კონტაქტი */
+  .contact{padding:clamp(72px,10vw,128px) 0;background:var(--ink);color:#F4F2EC}
+  .contact .eyebrow{color:var(--accent)}
+  .contact h2{font-size:clamp(2.2rem,5vw,4rem)}
+  .contact-text{max-width:32em;margin:22px 0 44px;color:#B9B6AE;font-size:1.15rem}
+  .mail{display:inline-flex;align-items:center;gap:.35em;padding-bottom:6px;border-bottom:3px solid var(--accent);color:#fff;font-weight:700;font-size:clamp(1.8rem,5.5vw,4.2rem);letter-spacing:-.02em;line-height:1.15;text-decoration:none;transition:color .2s}
+  .mail:hover{color:var(--accent)}
+  .mail span{font-size:.6em;transition:transform .2s}
+  .mail:hover span{transform:translate(4px,-4px)}
+
+  .footer{border-top:1px solid #2A2A28;background:var(--ink);color:#8F8C84;font-size:14px}
+  .footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;padding-bottom:28px}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr}
+    .art{max-width:560px}
+    .section-head{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:720px){
+    body{font-size:16px}
+    .nav{display:none}
+    .header-inner .btn--sm{margin-left:auto}
+    .services{grid-template-columns:1fr}
+    .services li,.services li:nth-child(even){padding:28px 0 32px;border-left:0}
+    .steps{grid-template-columns:1fr}
+    .art{padding-left:20px}
+    .phone{width:104px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<p class="notice"><i></i>საიტი განახლების პროცესშია — სრული ვერსია მალე დაემატება.</p>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Cyberia — მთავარი">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#121211"/><path d="M21.9 10.6A8 8 0 1 0 21.9 21.4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="21.9" cy="10.6" r="2.7" fill="#F2541B"/></svg>
+      <span>Cyberia</span>
+    </a>
+    <nav class="nav" aria-label="მთავარი ნავიგაცია">
+      <a href="#services">სერვისები</a>
+      <a href="#process">როგორ ვმუშაობთ</a>
+      <a href="#contact">კონტაქტი</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">დაგვიკავშირდით</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">პროგრამული პროდუქტების შექმნა</p>
+        <h1>ვქმნით პროგრამულ პროდუქტებს, რომლებიც საქმეს <em>ამარტივებს</em>.</h1>
+        <p class="lead">Cyberia ქმნის ვებ აპლიკაციებს და ბიზნეს სისტემებს — ამოცანის ანალიზიდან და დიზაინიდან დანერგვამდე და შემდგომ მხარდაჭერამდე.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">დაგვიკავშირდით</a>
+          <a class="link-arrow" href="#services">რას ვაკეთებთ →</a>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i></div>
+          <div class="window-body">
+            <div class="w-side"><b></b><b></b><b></b><b></b><b></b></div>
+            <div class="w-main">
+              <div class="w-kpis"><span></span><span></span><span></span></div>
+              <div class="w-chart">
+                <i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:46%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i class="on" style="--h:88%"></i><i style="--h:74%"></i>
+              </div>
+              <div class="w-rows"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <span class="ph-head"></span>
+          <span class="ph-card"></span>
+          <i></i><i></i><i></i>
+          <span class="ph-btn"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 — სერვისები</p>
+          <h2 id="services-title">რას ვაკეთებთ</h2>
+        </div>
+        <p>ვმუშაობთ როგორც ახალ პროდუქტებზე, ისე არსებული სისტემების განვითარებაზე.</p>
+      </div>
+      <ol class="services">
+        <li>
+          <span class="num">01</span>
+          <h3>ვებ აპლიკაციები</h3>
+          <p>სწრაფი, უსაფრთხო და მოხერხებული სისტემები, რომლებიც ნებისმიერ მოწყობილობაზე მუშაობს.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>ბიზნეს სისტემები</h3>
+          <p>აღრიცხვის, მართვისა და ავტომატიზაციის გადაწყვეტები, მორგებული თქვენს სამუშაო პროცესზე.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>ინტეგრაციები და API</h3>
+          <p>სისტემების ერთმანეთთან დაკავშირება და მონაცემების საიმედო გაცვლა.</p>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <h3>მხარდაჭერა და განვითარება</h3>
+          <p>არსებული პროდუქტის მოვლა, გაუმჯობესება და ახალი ფუნქციების დამატება.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="process" class="section" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 — პროცესი</p>
+          <h2 id="process-title">როგორ ვმუშაობთ</h2>
+        </div>
+        <p>გამჭვირვალე პროცესი — ყოველ ეტაპზე იცით, რა კეთდება და რატომ.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>ანალიზი</h3><p>ვსწავლობთ ამოცანას და ერთად ვაყალიბებთ მოთხოვნებს.</p></li>
+        <li><span class="n">02</span><h3>დიზაინი</h3><p>ვგეგმავთ არქიტექტურას და მომხმარებლის ინტერფეისს.</p></li>
+        <li><span class="n">03</span><h3>შემუშავება</h3><p>ვწერთ და ვტესტავთ კოდს, შედეგს კი ეტაპობრივად გაჩვენებთ.</p></li>
+        <li><span class="n">04</span><h3>დანერგვა</h3><p>ვუშვებთ პროდუქტს და ვრჩებით თქვენს გვერდით.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">03 — კონტაქტი</p>
+      <h2 id="contact-title">გაქვთ იდეა ან პროექტი?</h2>
+      <p class="contact-text">მოგვწერეთ — განვიხილავთ და შემოგთავაზებთ გადაწყვეტას.</p>
+      <a class="mail" href="mailto:info@cyberia.ge">info@cyberia.ge <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Cyberia · cyberia.ge</span>
+    <span>საიტი განახლების პროცესშია</span>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
